@@ -1,0 +1,117 @@
+---
+title: "Azure Deployment Stacks: adopt now or compensate?"
+description: "Deployment Stacks can delete what leaves your template and block changes made outside it. Those are two separate switches. Here is how to decide which one your platform needs."
+author: "Marcin Biszczanik"
+pubDate: "2026-12-30"
+ogEyebrow: "Deployment Stacks · Bicep"
+tags: ["azure", "bicep", "deployment-stacks", "governance", "architecture"]
+---
+
+If you are building a new Azure platform on tooling that already uses Deployment Stacks, adopt them, and treat deletion and protection as two separate decisions. If you run an existing platform on ordinary Bicep deployments, you can wait, as long as you compensate: other controls must cover the same risks, and they must actually be running.
+
+The mistake to avoid sits between those two: assuming that because you deploy through stacks, your platform is protected. By default in the Azure landing zone accelerator, it is not.
+
+**Source review: 26 December 2026.** This decision framework is based on Microsoft's documentation and the accelerator's source code, not on a production rollout. The recommendations are my own judgment. It extends my public [ADR-0002](https://github.com/mbiszczanik/azure-architecture-decisions/blob/main/adr/0002-deployment-stacks-adopt-or-compensate.md).
+
+## What do Deployment Stacks add to a Bicep deployment?
+
+They remember what they deployed. An ordinary Bicep deployment in the default mode creates and updates resources, then forgets about them. Remove a resource from the template and it stays in Azure. A [deployment stack](https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/deployment-stacks) keeps a list of the resources it manages, and that list enables two different features:
+
+- **`actionOnUnmanage`** decides what happens to a resource that leaves the template: detach it (leave it in Azure, unmanaged) or delete it.
+- **Deny settings** block changes made outside the stack: nothing (`none`), deletions (`denyDelete`), or writes and deletions (`denyWriteAndDelete`).
+
+The first is about cleaning up. The second is about protection. You can switch on either one without the other, and that is where the surprise is.
+
+## Does the landing zone accelerator protect your platform by default?
+
+No. It turns on deletion and leaves protection off. In release v7.3.4 of the [accelerator bootstrap modules](https://github.com/Azure/accelerator-bootstrap-modules/tree/v7.3.4) (16 December 2026), in the current Bicep option (not the older `bicep-classic` or Terraform), the local script, the Azure DevOps template and the GitHub action all create stacks with these two values:
+
+```powershell
+DenySettingsMode = "None"
+ActionOnUnmanage = "DeleteAll"
+```
+
+In practice:
+
+| Event | What this configuration does |
+| --- | --- |
+| Someone deletes a managed resource in the portal | Nothing in the stack blocks it |
+| Someone edits a managed resource in the portal | Nothing in the stack blocks it |
+| A pull request removes a resource from the template | The next deployment tries to delete it. If it is a resource group, everything inside goes too |
+
+That can be a sensible starting point. Deny settings switched on too early can block the people fixing an incident. But it should be a choice your team made, not a default you discover later.
+
+The preview needs the same attention. The Azure DevOps and GitHub versions run what-if as an ordinary deployment preview against the template, not as a stack preview. An ordinary preview does not know what the stack manages, so do not rely on it to show what the stack will delete. Generally available since August 2026, the [what-if for stacks](https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/deployment-stacks-what-if) does list resources to be detached or deleted. If you keep `DeleteAll`, add that preview to the approval step.
+
+## What do deny settings not protect?
+
+Less than the name suggests. Before you count them as a control, check these documented limits ([known issues](https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/deployment-stacks-known-issues), [deny settings](https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/deployment-stacks#protect-managed-resources)):
+
+- **Management group scope.** Deny assignments are not supported there, although a management group stack can use them when it deploys to a subscription. So policy assignments your platform deploys at management group level need another control.
+- **The whole resource group.** If the stack lives in a resource group and does not manage that group, someone can delete the group, and the stack goes with it. Microsoft's guidance is to deploy the stack at subscription scope and define the resource group in the template. Even then, resources in the group that the stack does not manage stay unprotected, and a managed resource can still be moved out.
+- **Child resources the stack does not manage.** By default, someone can still add a security rule to a protected network security group. You have to extend deny settings to child scopes.
+- **Data.** Deny settings cover management operations, not access to the data inside a storage account or key vault.
+
+None of these is a reason to avoid stacks. They are the reason to write down which control covers which risk.
+
+## When should you adopt, wait or mix?
+
+| Your situation | Decision | First step |
+| --- | --- | --- |
+| New platform on tooling that already uses stacks | **Adopt** | Decide who approves deletions before the first production change |
+| Existing platform on ordinary deployments | **Compensate**, and set a date to review it | Check that the controls below are running, not just planned |
+| New or migrating platform with a stable core and fast-moving application teams | **Mix** | Stacks for the platform, ordinary deployments for applications |
+
+Fighting your own tooling costs more than learning it, which is why I default to adopting on a new platform. For an existing one, moving to stacks is a project of its own, planned scope by scope. Start it when cleaning up removed resources has become regular manual work, or when you are rebuilding the pipelines anyway. Mixing has a price too: two deployment models mean two sets of runbooks.
+
+## If you wait, what has to be in place?
+
+Four controls, in this order:
+
+1. **Azure Policy with deny** for configurations that must never exist, whoever deploys them. It applies to your pipeline too, and it checks creates and updates, not deletions.
+2. **No standing write access to production for people.** Pipelines deploy; people get time-limited access when they need it.
+3. **Delete locks** on production resources.
+4. **A scheduled what-if with an owner.** Someone reads the result and decides whether to revert the change or bring it into code.
+
+Be honest about what this set does not cover. Policy denies only the cases somebody thought of. Nothing in the list cleans up resources that were removed from code, so that stays a manual task.
+
+## If you adopt, in what order should you switch things on?
+
+1. **Start with `detachAll`** if you can. A resource removed from the template by mistake then becomes unmanaged, not deleted. The accelerator sets `DeleteAll` in its scripts, so either change that value and maintain the change yourself, or finish step 2 before the first production change.
+2. **Name the person who approves deletions** and show them the stack preview, not only the code change.
+3. **Prepare emergency access first.** Up to five principals can be excluded from deny settings, so exclude groups rather than individuals.
+4. **Turn on `denyDelete`** for the layer that changes least, usually networking, and test the emergency access there. The deploying identity needs the Azure Deployment Stack Owner role or equivalent permissions.
+5. **Move to `denyWriteAndDelete`** only after that test has worked.
+
+Stacks can also help you find manual changes. For stacks created or updated on or after 13 August 2026, Microsoft documents using stack what-if to [investigate configuration drift](https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/deployment-stacks-what-if#use-what-if-to-investigate-configuration-drift): run it with the same template, parameters and settings, and it reports differences to confirm against the live resource. It is a check at one point in time, it can miss changes, and it does not say who made them.
+
+## How do you check your own platform?
+
+Ask your team three questions:
+
+1. If someone removes a resource from the template today, is it deleted, and who sees that before it happens?
+2. If someone deletes a production resource in the portal today, what stops them?
+3. Who can get past that in an emergency, and when was it last tested?
+
+If the answers are "I would have to check", that is the work to do first, with or without stacks.
+
+To see the accelerator's current defaults yourself:
+
+```bash
+gh api repos/Azure/accelerator-bootstrap-modules/contents/alz/local/scripts-bicep/bicep-deploy.ps1 \
+  -H "Accept: application/vnd.github.raw" | grep -E "DenySettingsMode|ActionOnUnmanage"
+```
+
+If the output differs from what is written here, trust the output.
+
+## The short version
+
+- **Stacks have two switches.** Deletion and protection are separate decisions.
+- **The accelerator turns on deletion and leaves protection off.** Know that before your first cleanup pull request.
+- **New platform:** adopt, and widen protection step by step.
+- **Existing platform:** waiting is fine if the replacement controls are running.
+- **Either way:** name the person who approves deletions.
+
+---
+
+I'm Marcin Biszczanik, a Cloud and Platform Consultant (AZ-305) writing about the decisions behind Azure platform work. The decision record behind this article, with the pros and cons of each option, is [ADR-0002](https://github.com/mbiszczanik/azure-architecture-decisions/blob/main/adr/0002-deployment-stacks-adopt-or-compensate.md). For the choice that comes before this one, see [which landing zone implementation to build on](/blog/choose-landing-zone-bicep/). If your team already runs stacks, tell me on [LinkedIn](https://www.linkedin.com/in/marcin-biszczanik/) which deny mode you settled on, and why.

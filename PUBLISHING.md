@@ -64,3 +64,4 @@ rest are checked by hand on the day of the merge.
 | --- | --- |
 | When Azure Verified Modules appeared, I had to decide what of my own work to throw away | `https://mbiszczanik.dev/blog/keep-adapt-drop-avm/` |
 | Which Azure landing zone implementation should you build on in Bicep? | `https://mbiszczanik.dev/blog/choose-landing-zone-bicep/` |
+| Azure Deployment Stacks: adopt now or compensate? | `https://mbiszczanik.dev/blog/deployment-stacks-adopt-or-compensate/` |
