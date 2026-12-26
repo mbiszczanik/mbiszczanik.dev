@@ -77,24 +77,24 @@ Two stacks, with different protection. This is a simplified description.
 
 | Layer | Deny settings | On removal from the template | Why |
 | --- | --- | --- | --- |
-| Central logging and key vault, in a subscription | `denyDelete` | `detachAll` | Planned policies were expected to write monitoring settings that point to this layer, so I left writes open |
+| Central logging and key vault, in a subscription | `denyDelete` | `detachAll` | Planned policies were expected to write monitoring settings that point to this layer. I had not tested whether the stricter mode would block them, so I left writes open |
 | Policy definitions and assignments, at a management group | `none` | `detachAll` | Deny assignments are not supported there, so access control has to prevent changes and the preview can only report them |
 
 </div>
 
 Three things I would tell a team starting today:
 
-- **The strictest mode is not automatically the right one.** Before `denyWriteAndDelete`, list every identity that legitimately writes to the layer, including the ones Azure Policy uses.
+- **The strictest mode is not automatically the right one.** My deployment template defaults to `denyWriteAndDelete`; this layer was a deliberate exception. Before `denyWriteAndDelete`, list every identity that legitimately writes to the layer, including the ones Azure Policy uses.
 - **`detachAll` also made the pipeline safer to repeat.** Azure throttled the management group previews, so I added retries to the previews and to the deployment. Repeating a deployment is a much easier decision when it cannot delete a resource that has left the template.
 - **Contributor is not enough.** That role cannot manage deny settings, so the deploying identity also got Azure Deployment Stack Owner. Contributor cannot create policy definitions or assignments either, so the policy layer needed a policy role.
 
-The preview was the weak spot. I used an ordinary what-if, because the preview for stacks was not generally available when I first deployed these two. On the policy layer it listed around 200 property differences even when nothing had changed. A separate daily check compared the output with a reviewed list of known differences and failed when it found one that was not on the list.
+The preview was the weak spot. I used an ordinary what-if, because the preview for stacks was not generally available when I first deployed these two. On the policy layer it listed around 200 property differences even when nothing had changed. More than four in five were policy version fields that exist in Azure but were not set in the template. A separate daily check compared the output with a reviewed list of known differences and failed when it found one that was not on the list.
 
 Today I would start with the stack preview. For stacks created or updated on or after 13 August 2026 it [filters out many of these known differences](https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/deployment-stacks-what-if), though not all.
 
 <picture>
   <source media="(max-width: 600px)" srcset="/diagrams/deployment-stacks-adopt-or-compensate/preview-noise-mobile.svg" />
-  <img src="/diagrams/deployment-stacks-adopt-or-compensate/preview-noise.svg" alt="Bar chart. With nothing changed, the ordinary what-if listed around 200 property differences on the policy layer. After comparison with the reviewed list of known differences, none was left, so a new difference would stand out." />
+  <img src="/diagrams/deployment-stacks-adopt-or-compensate/preview-noise.svg" alt="Bar chart: the noise had one main cause. Of around 200 property differences reported when nothing had changed, 83 percent were policy version fields present in Azure but not in the template, 11 percent were list entries containing those fields, and 6 percent were role assignment identities." />
 </picture>
 
 ## When should you adopt, wait or mix?
@@ -132,7 +132,7 @@ Be honest about what this set does not cover. Policy denies only the cases someb
 
 ## If you adopt, in what order should you switch things on?
 
-Protection first, deletion last.
+Protection first, deletion last. On the platform described above I used `detachAll` from step 1, an approval after the preview as in step 2 (with the ordinary what-if), and `denyDelete` from step 4. The rest is my recommendation from Microsoft's documentation, not something I ran there.
 
 <picture>
   <source media="(max-width: 600px)" srcset="/diagrams/deployment-stacks-adopt-or-compensate/adoption-steps-mobile.svg" />
