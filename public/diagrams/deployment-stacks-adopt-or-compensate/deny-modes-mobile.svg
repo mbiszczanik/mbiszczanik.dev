@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 420" role="img" aria-labelledby="t d">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 470" role="img" aria-labelledby="t d">
   <title id="t">What each deny mode stops</title>
-  <desc id="d">With none, the accelerator default, deletions and edits outside the stack go through. denyDelete blocks deletions only. denyWriteAndDelete blocks both. When a resource leaves the template, actionOnUnmanage decides, not the deny settings.</desc>
+  <desc id="d">With none, the accelerator default, the stack does not block deletions or edits made outside it. denyDelete blocks deletions only. denyWriteAndDelete blocks both. When a resource leaves the template, actionOnUnmanage decides, not the deny settings.</desc>
   <style>
     .ink{fill:#14130f}.meta{fill:#656056}.acc{fill:#1d4ed8}.box{fill:none;stroke:#14130f}.out{fill:none;stroke:#656056;stroke-dasharray:4 4}.win{fill:#dde6f2;stroke:#1d4ed8}.band{fill:#dde6f2}.bar{fill:#1d4ed8}.on{fill:#fff}.arrow{fill:none;stroke:#14130f}.rule{stroke:#d3ccbe}.head{fill:#14130f}
     text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:14px}.h{font-weight:600}.big{font-size:28px;font-weight:600}.label{font-family:ui-monospace,Consolas,monospace;font-size:12px}
@@ -8,14 +8,14 @@
   </style>
   <text class="label acc" x="10" y="26">none  (accelerator default)</text>
   <rect class="out" x="10" y="38" width="166" height="46"/>
-  <text class="meta" x="93.0" y="66.0" text-anchor="middle">Delete: goes through</text>
+  <text class="meta" x="93.0" y="66.0" text-anchor="middle">Delete: not blocked</text>
   <rect class="out" x="184" y="38" width="166" height="46"/>
-  <text class="meta" x="267.0" y="66.0" text-anchor="middle">Edit: goes through</text>
+  <text class="meta" x="267.0" y="66.0" text-anchor="middle">Edit: not blocked</text>
   <text class="label ink" x="10" y="124">denyDelete</text>
   <rect class="bar" x="10" y="136" width="166" height="46"/>
   <text class="h on" x="93.0" y="164.0" text-anchor="middle">Delete: blocked</text>
   <rect class="out" x="184" y="136" width="166" height="46"/>
-  <text class="meta" x="267.0" y="164.0" text-anchor="middle">Edit: goes through</text>
+  <text class="meta" x="267.0" y="164.0" text-anchor="middle">Edit: not blocked</text>
   <text class="label ink" x="10" y="222">denyWriteAndDelete</text>
   <rect class="bar" x="10" y="234" width="166" height="46"/>
   <text class="h on" x="93.0" y="262.0" text-anchor="middle">Delete: blocked</text>
@@ -26,4 +26,6 @@
   <text class="ink" x="24" y="352">Deny settings do not decide this.</text>
   <text class="ink" x="24" y="372">actionOnUnmanage does, and the</text>
   <text class="ink" x="24" y="392">accelerator sets it to delete.</text>
+  <text class="meta" x="10" y="434">Managed resources in a subscription.</text>
+  <text class="meta" x="10" y="454">Excluded identities still get through.</text>
 </svg>

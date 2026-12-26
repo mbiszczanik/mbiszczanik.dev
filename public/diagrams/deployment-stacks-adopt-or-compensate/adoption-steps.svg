@@ -20,7 +20,7 @@
   <rect class="win" x="262" y="158" width="115" height="178"/>
   <text class="label acc" x="270" y="182">STEP 3</text>
   <text class="h ink" x="270" y="206">Emergency</text>
-  <text class="ink" style="font-size:12px" x="270" y="228">Access prepared</text>
+  <text class="ink" style="font-size:12px" x="270" y="228">access prepared</text>
   <text class="ink" style="font-size:12px" x="270" y="245">for a group</text>
   <rect class="win" x="383" y="124" width="115" height="212"/>
   <text class="label acc" x="391" y="148">STEP 4</text>
@@ -30,11 +30,11 @@
   <rect class="win" x="504" y="90" width="115" height="246"/>
   <text class="label acc" x="512" y="114">STEP 5</text>
   <text class="h ink" x="512" y="138">Block writes</text>
-  <text class="ink" style="font-size:12px" x="512" y="160">After the emer-</text>
-  <text class="ink" style="font-size:12px" x="512" y="177">gency access test</text>
+  <text class="ink" style="font-size:12px" x="512" y="160">After the access</text>
+  <text class="ink" style="font-size:12px" x="512" y="177">test has worked</text>
   <rect class="win" x="625" y="56" width="115" height="280"/>
   <text class="label acc" x="633" y="80">STEP 6</text>
   <text class="h ink" x="633" y="104">Deletion on</text>
   <text class="ink" style="font-size:12px" x="633" y="126">Layer by layer,</text>
-  <text class="ink" style="font-size:12px" x="633" y="143">orphans reviewed</text>
+  <text class="ink" style="font-size:12px" x="633" y="143">after a review</text>
 </svg>

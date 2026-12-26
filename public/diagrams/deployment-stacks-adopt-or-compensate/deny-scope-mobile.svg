@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 558" role="img" aria-labelledby="t d">
   <title id="t">Where deny settings reach and where they stop</title>
-  <desc id="d">Deny settings protect resources the stack manages inside a subscription. They are not supported at management group scope and do not cover unmanaged resources, child resources by default, or data. If the stack lives in a resource group it does not manage, that group can be deleted.</desc>
+  <desc id="d">Deny settings protect resources the stack manages inside a subscription. They are not supported at management group scope and do not cover unmanaged resources, unmanaged child resources by default, or data. If the stack lives in a resource group it does not manage, that group can be deleted.</desc>
   <style>
     .ink{fill:#14130f}.meta{fill:#656056}.acc{fill:#1d4ed8}.box{fill:none;stroke:#14130f}.out{fill:none;stroke:#656056;stroke-dasharray:4 4}.win{fill:#dde6f2;stroke:#1d4ed8}.band{fill:#dde6f2}.bar{fill:#1d4ed8}.on{fill:#fff}.arrow{fill:none;stroke:#14130f}.rule{stroke:#d3ccbe}.head{fill:#14130f}
     text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:14px}.h{font-weight:600}.big{font-size:28px;font-weight:600}.label{font-family:ui-monospace,Consolas,monospace;font-size:12px}
@@ -11,16 +11,16 @@
   <text class="meta" x="18" y="50">Deny settings are not supported here</text>
   <rect class="box" x="14" y="64" width="332" height="442"/>
   <text class="h ink" x="26" y="88">Subscription</text>
-  <text class="meta" x="26" y="108">Microsoft's guidance: stack goes here</text>
+  <text class="meta" x="26" y="108">Stack here protects the resource group</text>
   <rect class="box" x="22" y="122" width="316" height="376"/>
   <text class="h ink" x="34" y="146">Resource group</text>
   <text class="meta" x="34" y="166">Can be deleted if the stack lives</text>
   <text class="meta" x="34" y="186">inside and does not manage it</text>
   <rect class="win" x="32" y="204" width="296" height="150"/>
-  <text class="label acc" x="44" y="228">PROTECTED</text>
+  <text class="label acc" x="44" y="228">PROTECTED WHEN DENY IS ON</text>
   <text class="h ink" x="44" y="252">Resource the stack manages</text>
   <rect class="out" x="44" y="270" width="130" height="64"/>
-  <text class="ink" x="54" y="296">Child resource</text>
+  <text class="ink" x="54" y="296">Unmanaged child</text>
   <text class="meta" x="54" y="317">not by default</text>
   <rect class="out" x="184" y="270" width="132" height="64"/>
   <text class="ink" x="194" y="296">Data inside</text>
