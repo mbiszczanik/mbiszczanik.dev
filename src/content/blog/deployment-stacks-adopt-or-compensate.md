@@ -11,7 +11,7 @@ If you are building a new Azure platform on tooling that already uses Deployment
 
 The mistake to avoid sits between those two: assuming that because you deploy through stacks, your platform is protected. By default in the Azure landing zone accelerator, it is not.
 
-**Source review: 26 December 2026.** This decision framework is based on Microsoft's documentation and the accelerator's source code, not on a production rollout. The recommendations are my own judgment. It extends my public [ADR-0002](https://github.com/mbiszczanik/azure-architecture-decisions/blob/main/adr/0002-deployment-stacks-adopt-or-compensate.md).
+**Source review: 26 December 2026.** The facts come from Microsoft's documentation and the accelerator's source code. The section on a real rollout comes from a production platform I deployed with stacks through my own pipelines, not through the accelerator. The recommendations are my own judgment. It extends my public [ADR-0002](https://github.com/mbiszczanik/azure-architecture-decisions/blob/main/adr/0002-deployment-stacks-adopt-or-compensate.md).
 
 ## What do Deployment Stacks add to a Bicep deployment?
 
@@ -54,6 +54,23 @@ Less than the name suggests. Before you count them as a control, check these doc
 
 None of these is a reason to avoid stacks. They are the reason to write down which control covers which risk.
 
+## What did I choose on a real platform?
+
+Two stacks, with different protection. Details that could identify the platform are left out.
+
+| Layer | Deny settings | On removal from the template | Why |
+| --- | --- | --- | --- |
+| Central logging and key vault, in a subscription | `denyDelete` | `detachAll` | Policy was planned to write diagnostic settings against this layer, so blocking writes would have got in its way |
+| Policy definitions and assignments, at a management group | `none` | `detachAll` | Deny assignments are not supported there, so access control is the only protection |
+
+Three things I would tell a team starting today:
+
+- **The strictest mode is not automatically the right one.** Before `denyWriteAndDelete`, list every identity that legitimately writes to the layer, including the ones Azure Policy uses.
+- **`detachAll` also made the pipeline safer to repeat.** Azure throttled our management group previews, so I added retries to the previews and to the deployment. Repeating a deployment is a much easier decision when it cannot delete anything.
+- **Contributor is not enough.** That role cannot manage deny settings, so the deploying identity also got Azure Deployment Stack Owner.
+
+The preview was the weak spot. The preview for stacks was not generally available when I built this, so the pipeline ran an ordinary what-if. On the policy layer it listed almost 300 property differences even when nothing had changed. I compared each run with a reviewed list of known differences and raised an alarm only when something new appeared.
+
 ## When should you adopt, wait or mix?
 
 | Your situation | Decision | First step |
@@ -80,7 +97,7 @@ Be honest about what this set does not cover. Policy denies only the cases someb
 1. **Start with `detachAll`** if you can. A resource removed from the template by mistake then becomes unmanaged, not deleted. The accelerator sets `DeleteAll` in its scripts, so either change that value and maintain the change yourself, or finish step 2 before the first production change.
 2. **Name the person who approves deletions** and show them the stack preview, not only the code change.
 3. **Prepare emergency access first.** Up to five principals can be excluded from deny settings, so exclude groups rather than individuals.
-4. **Turn on `denyDelete`** for the layer that changes least, usually networking, and test the emergency access there. The deploying identity needs the Azure Deployment Stack Owner role or equivalent permissions.
+4. **Turn on `denyDelete`** for a layer that changes rarely, and test the emergency access there. I started with central logging and the key vault. The deploying identity needs the Azure Deployment Stack Owner role or equivalent permissions.
 5. **Move to `denyWriteAndDelete`** only after that test has worked.
 
 Stacks can also help you find manual changes. For stacks created or updated on or after 13 August 2026, Microsoft documents using stack what-if to [investigate configuration drift](https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/deployment-stacks-what-if#use-what-if-to-investigate-configuration-drift): run it with the same template, parameters and settings, and it reports differences to confirm against the live resource. It is a check at one point in time, it can miss changes, and it does not say who made them.
