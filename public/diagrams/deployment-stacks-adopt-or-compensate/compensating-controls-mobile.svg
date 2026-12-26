@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 664" role="img" aria-labelledby="t d">
+  <title id="t">Which compensating control covers which risk</title>
+  <desc id="d">Policy deny blocks forbidden settings and some portal edits. No standing access limits edits and deletions. Delete locks block deletions. A scheduled what-if detects edits and deletions. No control cleans up resources removed from code.</desc>
+  <style>
+    .ink{fill:#14130f}.meta{fill:#656056}.acc{fill:#1d4ed8}.box{fill:none;stroke:#14130f}.out{fill:none;stroke:#656056;stroke-dasharray:4 4}.win{fill:#dde6f2;stroke:#1d4ed8}.band{fill:#dde6f2}.bar{fill:#1d4ed8}.on{fill:#fff}.arrow{fill:none;stroke:#14130f}.rule{stroke:#d3ccbe}.head{fill:#14130f}
+    text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:14px}.h{font-weight:600}.big{font-size:28px;font-weight:600}.label{font-family:ui-monospace,Consolas,monospace;font-size:12px}
+    @media(prefers-color-scheme:dark){.ink{fill:#fff}.meta{fill:#a6a6ab}.acc{fill:#60a5fa}.box,.arrow{stroke:#fff}.out{stroke:#85858c}.win{fill:#0d1426;stroke:#60a5fa}.band{fill:#0d1426}.bar{fill:#60a5fa}.on{fill:#0e0e0f}.rule{stroke:#3a3a3d}.head{fill:#fff}}
+  </style>
+  <text class="h ink" x="10" y="26">A forbidden setting is deployed</text>
+  <rect class="bar" x="10" y="38" width="166" height="54"/>
+  <text class="on" x="20" y="60">Policy deny</text>
+  <text class="h on" x="20" y="80">Blocks</text>
+  <rect class="out" x="184" y="38" width="166" height="54"/>
+  <text class="meta" x="194" y="60">No standing access</text>
+  <text class="meta" x="194" y="80">No cover</text>
+  <rect class="out" x="10" y="100" width="166" height="54"/>
+  <text class="meta" x="20" y="122">Delete locks</text>
+  <text class="meta" x="20" y="142">No cover</text>
+  <rect class="out" x="184" y="100" width="166" height="54"/>
+  <text class="meta" x="194" y="122">Scheduled what-if</text>
+  <text class="meta" x="194" y="142">No cover</text>
+  <text class="h ink" x="10" y="190">Someone edits in the portal</text>
+  <rect class="win" x="10" y="202" width="166" height="54"/>
+  <text class="ink" x="20" y="224">Policy deny</text>
+  <text class="h ink" x="20" y="244">Some cases</text>
+  <rect class="win" x="184" y="202" width="166" height="54"/>
+  <text class="ink" x="194" y="224">No standing access</text>
+  <text class="h ink" x="194" y="244">Limits</text>
+  <rect class="out" x="10" y="264" width="166" height="54"/>
+  <text class="meta" x="20" y="286">Delete locks</text>
+  <text class="meta" x="20" y="306">No cover</text>
+  <rect class="win" x="184" y="264" width="166" height="54"/>
+  <text class="ink" x="194" y="286">Scheduled what-if</text>
+  <text class="h ink" x="194" y="306">Detects</text>
+  <text class="h ink" x="10" y="354">Someone deletes in the portal</text>
+  <rect class="out" x="10" y="366" width="166" height="54"/>
+  <text class="meta" x="20" y="388">Policy deny</text>
+  <text class="meta" x="20" y="408">No cover</text>
+  <rect class="win" x="184" y="366" width="166" height="54"/>
+  <text class="ink" x="194" y="388">No standing access</text>
+  <text class="h ink" x="194" y="408">Limits</text>
+  <rect class="bar" x="10" y="428" width="166" height="54"/>
+  <text class="on" x="20" y="450">Delete locks</text>
+  <text class="h on" x="20" y="470">Blocks</text>
+  <rect class="win" x="184" y="428" width="166" height="54"/>
+  <text class="ink" x="194" y="450">Scheduled what-if</text>
+  <text class="h ink" x="194" y="470">Detects</text>
+  <text class="h ink" x="10" y="518">Removed from code, still in Azure</text>
+  <rect class="out" x="10" y="530" width="166" height="54"/>
+  <text class="meta" x="20" y="552">Policy deny</text>
+  <text class="meta" x="20" y="572">No cover</text>
+  <rect class="out" x="184" y="530" width="166" height="54"/>
+  <text class="meta" x="194" y="552">No standing access</text>
+  <text class="meta" x="194" y="572">No cover</text>
+  <rect class="out" x="10" y="592" width="166" height="54"/>
+  <text class="meta" x="20" y="614">Delete locks</text>
+  <text class="meta" x="20" y="634">No cover</text>
+  <rect class="out" x="184" y="592" width="166" height="54"/>
+  <text class="meta" x="194" y="614">Scheduled what-if</text>
+  <text class="meta" x="194" y="634">No cover</text>
+</svg>

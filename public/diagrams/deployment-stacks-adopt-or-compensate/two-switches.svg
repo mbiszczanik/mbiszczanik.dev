@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 356" role="img" aria-labelledby="t d">
+  <title id="t">Two separate switches in a deployment stack</title>
+  <desc id="d">A Bicep template goes into a deployment stack, which remembers the resources it manages. That list enables two separate switches: actionOnUnmanage for cleaning up, and deny settings for protection.</desc>
+  <style>
+    .ink{fill:#14130f}.meta{fill:#656056}.acc{fill:#1d4ed8}.box{fill:none;stroke:#14130f}.out{fill:none;stroke:#656056;stroke-dasharray:4 4}.win{fill:#dde6f2;stroke:#1d4ed8}.band{fill:#dde6f2}.bar{fill:#1d4ed8}.on{fill:#fff}.arrow{fill:none;stroke:#14130f}.rule{stroke:#d3ccbe}.head{fill:#14130f}
+    text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:14px}.h{font-weight:600}.big{font-size:28px;font-weight:600}.label{font-family:ui-monospace,Consolas,monospace;font-size:12px}
+    @media(prefers-color-scheme:dark){.ink{fill:#fff}.meta{fill:#a6a6ab}.acc{fill:#60a5fa}.box,.arrow{stroke:#fff}.out{stroke:#85858c}.win{fill:#0d1426;stroke:#60a5fa}.band{fill:#0d1426}.bar{fill:#60a5fa}.on{fill:#0e0e0f}.rule{stroke:#3a3a3d}.head{fill:#fff}}
+  </style>
+  <rect class="box" x="20" y="20" width="210" height="66"/>
+  <text class="h ink" x="34" y="47">Bicep template</text>
+  <text class="meta" x="34" y="69">What you want</text>
+  <line class="arrow" x1="230" y1="53" x2="265" y2="53"/>
+  <polygon class="head" points="265,48 275,53 265,58"/>
+  <rect class="win" x="275" y="20" width="210" height="66"/>
+  <text class="h ink" x="289" y="47">Deployment stack</text>
+  <text class="meta" x="289" y="69">Remembers what it deployed</text>
+  <line class="arrow" x1="485" y1="53" x2="520" y2="53"/>
+  <polygon class="head" points="520,48 530,53 520,58"/>
+  <rect class="box" x="530" y="20" width="210" height="66"/>
+  <text class="h ink" x="544" y="47">Managed resources</text>
+  <text class="meta" x="544" y="69">What runs in Azure</text>
+  <text class="label meta" x="20" y="124">THE LIST IT KEEPS ENABLES TWO SEPARATE SWITCHES</text>
+  <rect class="win" x="20" y="140" width="350" height="196"/>
+  <text class="label acc" x="36" y="166">CLEANING UP</text>
+  <text class="h ink" x="36" y="192">actionOnUnmanage</text>
+  <text class="meta" x="36" y="214">When a resource leaves the template</text>
+  <text class="label acc" x="36" y="246">detach</text>
+  <text class="ink" x="178" y="246">it stays, unmanaged</text>
+  <text class="label acc" x="36" y="276">delete</text>
+  <text class="ink" x="178" y="276">the stack removes it</text>
+  <rect class="win" x="390" y="140" width="350" height="196"/>
+  <text class="label acc" x="406" y="166">PROTECTION</text>
+  <text class="h ink" x="406" y="192">Deny settings</text>
+  <text class="meta" x="406" y="214">When someone acts outside the stack</text>
+  <text class="label acc" x="406" y="246">none</text>
+  <text class="ink" x="548" y="246">nothing is blocked</text>
+  <text class="label acc" x="406" y="276">denyDelete</text>
+  <text class="ink" x="548" y="276">deletions are blocked</text>
+  <text class="label acc" x="406" y="306">denyWriteAndDelete</text>
+  <text class="ink" x="548" y="306">edits are blocked too</text>
+</svg>

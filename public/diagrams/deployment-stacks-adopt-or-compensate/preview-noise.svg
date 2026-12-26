@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 176" role="img" aria-labelledby="t d">
+  <title id="t">Preview noise before and after a known-differences list</title>
+  <desc id="d">With nothing changed, an ordinary what-if listed around 200 property differences on the policy layer. After comparison with a reviewed list of known differences, none was left to investigate.</desc>
+  <style>
+    .ink{fill:#14130f}.meta{fill:#656056}.acc{fill:#1d4ed8}.box{fill:none;stroke:#14130f}.out{fill:none;stroke:#656056;stroke-dasharray:4 4}.win{fill:#dde6f2;stroke:#1d4ed8}.band{fill:#dde6f2}.bar{fill:#1d4ed8}.on{fill:#fff}.arrow{fill:none;stroke:#14130f}.rule{stroke:#d3ccbe}.head{fill:#14130f}
+    text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:14px}.h{font-weight:600}.big{font-size:28px;font-weight:600}.label{font-family:ui-monospace,Consolas,monospace;font-size:12px}
+    @media(prefers-color-scheme:dark){.ink{fill:#fff}.meta{fill:#a6a6ab}.acc{fill:#60a5fa}.box,.arrow{stroke:#fff}.out{stroke:#85858c}.win{fill:#0d1426;stroke:#60a5fa}.band{fill:#0d1426}.bar{fill:#60a5fa}.on{fill:#0e0e0f}.rule{stroke:#3a3a3d}.head{fill:#fff}}
+  </style>
+  <text class="h ink" x="20" y="32">Policy layer, one check, nothing had changed</text>
+  <text class="meta" x="20" y="54">Property differences, rounded</text>
+  <text class="ink" x="20" y="99">Listed by the ordinary what-if</text>
+  <rect class="bar" x="300" y="82" width="370" height="24"/>
+  <text class="h ink" x="682" y="100">~200</text>
+  <text class="ink" x="20" y="147">Left after the known-differences list</text>
+  <text class="h ink" x="312" y="148">0</text>
+  <line class="arrow" x1="300" y1="72" x2="300" y2="164"/>
+</svg>

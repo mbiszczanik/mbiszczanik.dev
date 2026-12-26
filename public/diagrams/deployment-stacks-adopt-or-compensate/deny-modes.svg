@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 290" role="img" aria-labelledby="t d">
+  <title id="t">What each deny mode stops</title>
+  <desc id="d">With none, the accelerator default, deletions and edits outside the stack go through. denyDelete blocks deletions only. denyWriteAndDelete blocks both. When a resource leaves the template, actionOnUnmanage decides, not the deny settings.</desc>
+  <style>
+    .ink{fill:#14130f}.meta{fill:#656056}.acc{fill:#1d4ed8}.box{fill:none;stroke:#14130f}.out{fill:none;stroke:#656056;stroke-dasharray:4 4}.win{fill:#dde6f2;stroke:#1d4ed8}.band{fill:#dde6f2}.bar{fill:#1d4ed8}.on{fill:#fff}.arrow{fill:none;stroke:#14130f}.rule{stroke:#d3ccbe}.head{fill:#14130f}
+    text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:14px}.h{font-weight:600}.big{font-size:28px;font-weight:600}.label{font-family:ui-monospace,Consolas,monospace;font-size:12px}
+    @media(prefers-color-scheme:dark){.ink{fill:#fff}.meta{fill:#a6a6ab}.acc{fill:#60a5fa}.box,.arrow{stroke:#fff}.out{stroke:#85858c}.win{fill:#0d1426;stroke:#60a5fa}.band{fill:#0d1426}.bar{fill:#60a5fa}.on{fill:#0e0e0f}.rule{stroke:#3a3a3d}.head{fill:#fff}}
+  </style>
+  <text class="label acc" x="311" y="28" text-anchor="middle">none</text>
+  <text class="meta" x="311" y="48" text-anchor="middle">Accelerator default</text>
+  <rect class="out" x="230" y="62" width="162" height="56"/>
+  <text class="meta" x="311.0" y="95.0" text-anchor="middle">Goes through</text>
+  <rect class="out" x="230" y="128" width="162" height="56"/>
+  <text class="meta" x="311.0" y="161.0" text-anchor="middle">Goes through</text>
+  <text class="label ink" x="483" y="28" text-anchor="middle">denyDelete</text>
+  <rect class="bar" x="402" y="62" width="162" height="56"/>
+  <text class="h on" x="483.0" y="95.0" text-anchor="middle">Blocked</text>
+  <rect class="out" x="402" y="128" width="162" height="56"/>
+  <text class="meta" x="483.0" y="161.0" text-anchor="middle">Goes through</text>
+  <text class="label ink" x="655" y="28" text-anchor="middle">denyWriteAndDelete</text>
+  <rect class="bar" x="574" y="62" width="162" height="56"/>
+  <text class="h on" x="655.0" y="95.0" text-anchor="middle">Blocked</text>
+  <rect class="bar" x="574" y="128" width="162" height="56"/>
+  <text class="h on" x="655.0" y="161.0" text-anchor="middle">Blocked</text>
+  <text class="h ink" x="20" y="86">Someone deletes it</text>
+  <text class="meta" x="20" y="106">outside the stack</text>
+  <text class="h ink" x="20" y="152">Someone edits it</text>
+  <text class="meta" x="20" y="172">outside the stack</text>
+  <line class="rule" x1="20" y1="204" x2="736" y2="204"/>
+  <text class="h ink" x="20" y="234">It leaves the template</text>
+  <text class="meta" x="20" y="254">and the pipeline runs</text>
+  <rect class="win" x="230" y="214" width="506" height="56"/>
+  <text class="ink" x="246" y="238">Deny settings do not decide this. actionOnUnmanage does,</text>
+  <text class="ink" x="246" y="258">and the accelerator sets it to delete.</text>
+</svg>

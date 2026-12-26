@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 456" role="img" aria-labelledby="t d">
+  <title id="t">Where deny settings reach and where they stop</title>
+  <desc id="d">Deny settings protect resources the stack manages inside a subscription. They are not supported at management group scope and do not cover unmanaged resources, child resources by default, or data. If the stack lives in a resource group it does not manage, that group can be deleted.</desc>
+  <style>
+    .ink{fill:#14130f}.meta{fill:#656056}.acc{fill:#1d4ed8}.box{fill:none;stroke:#14130f}.out{fill:none;stroke:#656056;stroke-dasharray:4 4}.win{fill:#dde6f2;stroke:#1d4ed8}.band{fill:#dde6f2}.bar{fill:#1d4ed8}.on{fill:#fff}.arrow{fill:none;stroke:#14130f}.rule{stroke:#d3ccbe}.head{fill:#14130f}
+    text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:14px}.h{font-weight:600}.big{font-size:28px;font-weight:600}.label{font-family:ui-monospace,Consolas,monospace;font-size:12px}
+    @media(prefers-color-scheme:dark){.ink{fill:#fff}.meta{fill:#a6a6ab}.acc{fill:#60a5fa}.box,.arrow{stroke:#fff}.out{stroke:#85858c}.win{fill:#0d1426;stroke:#60a5fa}.band{fill:#0d1426}.bar{fill:#60a5fa}.on{fill:#0e0e0f}.rule{stroke:#3a3a3d}.head{fill:#fff}}
+  </style>
+  <rect class="out" x="20" y="20" width="720" height="390"/>
+  <text class="h ink" x="36" y="46">Management group</text>
+  <text class="meta" x="36" y="68">Policy assignments here: deny settings are not supported</text>
+  <rect class="box" x="40" y="88" width="680" height="302"/>
+  <text class="h ink" x="56" y="114">Subscription</text>
+  <text class="meta" x="56" y="136">Microsoft's guidance: put the stack here</text>
+  <rect class="box" x="60" y="154" width="640" height="216"/>
+  <text class="h ink" x="76" y="180">Resource group</text>
+  <text class="meta" x="76" y="202">Can be deleted if the stack lives inside and does not manage it</text>
+  <rect class="win" x="80" y="222" width="290" height="128"/>
+  <text class="label acc" x="96" y="246">PROTECTED</text>
+  <text class="h ink" x="96" y="270">Resource the stack manages</text>
+  <rect class="out" x="96" y="284" width="124" height="52"/>
+  <text class="ink" x="106" y="306">Child resource</text>
+  <text class="meta" x="106" y="325">not by default</text>
+  <rect class="out" x="230" y="284" width="124" height="52"/>
+  <text class="ink" x="240" y="306">Data inside</text>
+  <text class="meta" x="240" y="325">never</text>
+  <rect class="out" x="390" y="222" width="290" height="128"/>
+  <text class="label meta" x="406" y="246">NOT PROTECTED</text>
+  <text class="h ink" x="406" y="270">Resource the stack does not manage</text>
+  <text class="meta" x="406" y="294">Same resource group, no cover</text>
+  <rect class="win" x="20" y="428" width="16" height="16"/>
+  <text class="ink" x="44" y="441">Covered by deny settings</text>
+  <rect class="out" x="250" y="428" width="16" height="16"/>
+  <text class="ink" x="274" y="441">Not covered</text>
+</svg>

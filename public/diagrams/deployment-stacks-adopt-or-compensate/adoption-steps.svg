@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 346" role="img" aria-labelledby="t d">
+  <title id="t">Six steps, with deletion last</title>
+  <desc id="d">Start with detachAll, name the approver, prepare emergency access, turn on denyDelete on one stable layer, move to denyWriteAndDelete after testing emergency access, and turn on deletion last, layer by layer.</desc>
+  <style>
+    .ink{fill:#14130f}.meta{fill:#656056}.acc{fill:#1d4ed8}.box{fill:none;stroke:#14130f}.out{fill:none;stroke:#656056;stroke-dasharray:4 4}.win{fill:#dde6f2;stroke:#1d4ed8}.band{fill:#dde6f2}.bar{fill:#1d4ed8}.on{fill:#fff}.arrow{fill:none;stroke:#14130f}.rule{stroke:#d3ccbe}.head{fill:#14130f}
+    text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:14px}.h{font-weight:600}.big{font-size:28px;font-weight:600}.label{font-family:ui-monospace,Consolas,monospace;font-size:12px}
+    @media(prefers-color-scheme:dark){.ink{fill:#fff}.meta{fill:#a6a6ab}.acc{fill:#60a5fa}.box,.arrow{stroke:#fff}.out{stroke:#85858c}.win{fill:#0d1426;stroke:#60a5fa}.band{fill:#0d1426}.bar{fill:#60a5fa}.on{fill:#0e0e0f}.rule{stroke:#3a3a3d}.head{fill:#fff}}
+  </style>
+  <text class="label meta" x="20" y="28">SAFETY BEFORE POWER: DELETION COMES LAST</text>
+  <rect class="win" x="20" y="226" width="115" height="110"/>
+  <text class="label acc" x="28" y="250">STEP 1</text>
+  <text class="h ink" x="28" y="274">detachAll</text>
+  <text class="ink" style="font-size:12px" x="28" y="296">Mistakes detach,</text>
+  <text class="ink" style="font-size:12px" x="28" y="313">not delete</text>
+  <rect class="win" x="141" y="192" width="115" height="144"/>
+  <text class="label acc" x="149" y="216">STEP 2</text>
+  <text class="h ink" x="149" y="240">Approver</text>
+  <text class="ink" style="font-size:12px" x="149" y="262">One person sees</text>
+  <text class="ink" style="font-size:12px" x="149" y="279">the stack preview</text>
+  <rect class="win" x="262" y="158" width="115" height="178"/>
+  <text class="label acc" x="270" y="182">STEP 3</text>
+  <text class="h ink" x="270" y="206">Emergency</text>
+  <text class="ink" style="font-size:12px" x="270" y="228">Access prepared</text>
+  <text class="ink" style="font-size:12px" x="270" y="245">for a group</text>
+  <rect class="win" x="383" y="124" width="115" height="212"/>
+  <text class="label acc" x="391" y="148">STEP 4</text>
+  <text class="h ink" x="391" y="172">denyDelete</text>
+  <text class="ink" style="font-size:12px" x="391" y="194">On one layer that</text>
+  <text class="ink" style="font-size:12px" x="391" y="211">changes rarely</text>
+  <rect class="win" x="504" y="90" width="115" height="246"/>
+  <text class="label acc" x="512" y="114">STEP 5</text>
+  <text class="h ink" x="512" y="138">Block writes</text>
+  <text class="ink" style="font-size:12px" x="512" y="160">After the emer-</text>
+  <text class="ink" style="font-size:12px" x="512" y="177">gency access test</text>
+  <rect class="win" x="625" y="56" width="115" height="280"/>
+  <text class="label acc" x="633" y="80">STEP 6</text>
+  <text class="h ink" x="633" y="104">Deletion on</text>
+  <text class="ink" style="font-size:12px" x="633" y="126">Layer by layer,</text>
+  <text class="ink" style="font-size:12px" x="633" y="143">orphans reviewed</text>
+</svg>
