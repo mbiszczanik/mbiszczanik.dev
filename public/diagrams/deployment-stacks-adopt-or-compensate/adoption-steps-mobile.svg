@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 370" role="img" aria-labelledby="t d">
+  <title id="t">Six steps, with deletion last</title>
+  <desc id="d">Start with detachAll, name the approver, prepare emergency access, turn on denyDelete on one stable layer, move to denyWriteAndDelete after testing emergency access, and turn on deletion last, layer by layer.</desc>
+  <style>
+    .ink{fill:#14130f}.meta{fill:#656056}.acc{fill:#1d4ed8}.box{fill:none;stroke:#14130f}.out{fill:none;stroke:#656056;stroke-dasharray:4 4}.win{fill:#dde6f2;stroke:#1d4ed8}.band{fill:#dde6f2}.bar{fill:#1d4ed8}.on{fill:#fff}.arrow{fill:none;stroke:#14130f}.rule{stroke:#d3ccbe}.head{fill:#14130f}
+    text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:14px}.h{font-weight:600}.big{font-size:28px;font-weight:600}.label{font-family:ui-monospace,Consolas,monospace;font-size:12px}
+    @media(prefers-color-scheme:dark){.ink{fill:#fff}.meta{fill:#a6a6ab}.acc{fill:#60a5fa}.box,.arrow{stroke:#fff}.out{stroke:#85858c}.win{fill:#0d1426;stroke:#60a5fa}.band{fill:#0d1426}.bar{fill:#60a5fa}.on{fill:#0e0e0f}.rule{stroke:#3a3a3d}.head{fill:#fff}}
+  </style>
+  <text class="label meta" x="10" y="24">DELETION COMES LAST</text>
+  <rect class="win" x="10" y="40" width="265" height="46"/>
+  <text class="label acc" x="22" y="68">1</text>
+  <text class="ink" x="44" y="68">Start with detachAll</text>
+  <rect class="win" x="10" y="94" width="280" height="46"/>
+  <text class="label acc" x="22" y="122">2</text>
+  <text class="ink" x="44" y="122">Name who approves deletions</text>
+  <rect class="win" x="10" y="148" width="295" height="46"/>
+  <text class="label acc" x="22" y="176">3</text>
+  <text class="ink" x="44" y="176">Prepare emergency access</text>
+  <rect class="win" x="10" y="202" width="310" height="46"/>
+  <text class="label acc" x="22" y="230">4</text>
+  <text class="ink" x="44" y="230">denyDelete on one stable layer</text>
+  <rect class="win" x="10" y="256" width="325" height="46"/>
+  <text class="label acc" x="22" y="284">5</text>
+  <text class="ink" x="44" y="284">denyWriteAndDelete, after the test</text>
+  <rect class="win" x="10" y="310" width="340" height="46"/>
+  <text class="label acc" x="22" y="338">6</text>
+  <text class="ink" x="44" y="338">Turn on deletion, layer by layer</text>
+</svg>

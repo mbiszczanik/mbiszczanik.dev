@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 348" role="img" aria-labelledby="t d">
+  <title id="t">Which compensating control covers which risk</title>
+  <desc id="d">Policy deny blocks forbidden settings and some portal edits. No standing access limits edits and deletions. Delete locks block deletions. A scheduled what-if can detect edits and deletions. No control cleans up resources removed from code.</desc>
+  <style>
+    .ink{fill:#14130f}.meta{fill:#656056}.acc{fill:#1d4ed8}.box{fill:none;stroke:#14130f}.out{fill:none;stroke:#656056;stroke-dasharray:4 4}.win{fill:#dde6f2;stroke:#1d4ed8}.band{fill:#dde6f2}.bar{fill:#1d4ed8}.on{fill:#fff}.arrow{fill:none;stroke:#14130f}.rule{stroke:#d3ccbe}.head{fill:#14130f}
+    text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:14px}.h{font-weight:600}.big{font-size:28px;font-weight:600}.label{font-family:ui-monospace,Consolas,monospace;font-size:12px}
+    @media(prefers-color-scheme:dark){.ink{fill:#fff}.meta{fill:#a6a6ab}.acc{fill:#60a5fa}.box,.arrow{stroke:#fff}.out{stroke:#85858c}.win{fill:#0d1426;stroke:#60a5fa}.band{fill:#0d1426}.bar{fill:#60a5fa}.on{fill:#0e0e0f}.rule{stroke:#3a3a3d}.head{fill:#fff}}
+  </style>
+  <text class="h ink" x="246" y="30" text-anchor="middle">Policy deny</text>
+  <text class="h ink" x="388" y="30" text-anchor="middle">No standing access</text>
+  <text class="h ink" x="530" y="30" text-anchor="middle">Delete locks</text>
+  <text class="h ink" x="672" y="30" text-anchor="middle">Scheduled what-if</text>
+  <text class="h ink" x="20" y="68">A forbidden setting</text>
+  <text class="ink" x="20" y="87">is deployed</text>
+  <rect class="bar" x="180" y="46" width="132" height="52"/>
+  <text class="h on" x="246.0" y="77.0" text-anchor="middle">Blocks</text>
+  <rect class="out" x="322" y="46" width="132" height="52"/>
+  <text class="meta" x="388.0" y="77.0" text-anchor="middle">No cover</text>
+  <rect class="out" x="464" y="46" width="132" height="52"/>
+  <text class="meta" x="530.0" y="77.0" text-anchor="middle">No cover</text>
+  <rect class="out" x="606" y="46" width="132" height="52"/>
+  <text class="meta" x="672.0" y="77.0" text-anchor="middle">No cover</text>
+  <text class="h ink" x="20" y="130">Someone edits</text>
+  <text class="ink" x="20" y="149">in the portal</text>
+  <rect class="win" x="180" y="108" width="132" height="52"/>
+  <text class="ink" x="246.0" y="139.0" text-anchor="middle">Some cases</text>
+  <rect class="win" x="322" y="108" width="132" height="52"/>
+  <text class="ink" x="388.0" y="139.0" text-anchor="middle">Limits</text>
+  <rect class="out" x="464" y="108" width="132" height="52"/>
+  <text class="meta" x="530.0" y="139.0" text-anchor="middle">No cover</text>
+  <rect class="win" x="606" y="108" width="132" height="52"/>
+  <text class="ink" x="672.0" y="139.0" text-anchor="middle">Can detect</text>
+  <text class="h ink" x="20" y="192">Someone deletes</text>
+  <text class="ink" x="20" y="211">in the portal</text>
+  <rect class="out" x="180" y="170" width="132" height="52"/>
+  <text class="meta" x="246.0" y="201.0" text-anchor="middle">No cover</text>
+  <rect class="win" x="322" y="170" width="132" height="52"/>
+  <text class="ink" x="388.0" y="201.0" text-anchor="middle">Limits</text>
+  <rect class="bar" x="464" y="170" width="132" height="52"/>
+  <text class="h on" x="530.0" y="201.0" text-anchor="middle">Blocks</text>
+  <rect class="win" x="606" y="170" width="132" height="52"/>
+  <text class="ink" x="672.0" y="201.0" text-anchor="middle">Can detect</text>
+  <text class="h ink" x="20" y="254">Removed from code,</text>
+  <text class="ink" x="20" y="273">still in Azure</text>
+  <rect class="out" x="180" y="232" width="132" height="52"/>
+  <text class="meta" x="246.0" y="263.0" text-anchor="middle">No cover</text>
+  <rect class="out" x="322" y="232" width="132" height="52"/>
+  <text class="meta" x="388.0" y="263.0" text-anchor="middle">No cover</text>
+  <rect class="out" x="464" y="232" width="132" height="52"/>
+  <text class="meta" x="530.0" y="263.0" text-anchor="middle">No cover</text>
+  <rect class="out" x="606" y="232" width="132" height="52"/>
+  <text class="meta" x="672.0" y="263.0" text-anchor="middle">No cover</text>
+  <text class="meta" x="20" y="314">Bottom row: cleaning up stays manual work. Only a stack set to delete changes that.</text>
+  <text class="meta" x="20" y="336">Delete locks do not exist at management group level.</text>
+</svg>

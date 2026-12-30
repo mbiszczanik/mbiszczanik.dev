@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 558" role="img" aria-labelledby="t d">
+  <title id="t">Where deny settings reach and where they stop</title>
+  <desc id="d">Deny settings protect resources the stack manages inside a subscription. They are not supported at management group scope and do not cover unmanaged resources, unmanaged child resources by default, or data. If the stack lives in a resource group it does not manage, that group can be deleted.</desc>
+  <style>
+    .ink{fill:#14130f}.meta{fill:#656056}.acc{fill:#1d4ed8}.box{fill:none;stroke:#14130f}.out{fill:none;stroke:#656056;stroke-dasharray:4 4}.win{fill:#dde6f2;stroke:#1d4ed8}.band{fill:#dde6f2}.bar{fill:#1d4ed8}.on{fill:#fff}.arrow{fill:none;stroke:#14130f}.rule{stroke:#d3ccbe}.head{fill:#14130f}
+    text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:14px}.h{font-weight:600}.big{font-size:28px;font-weight:600}.label{font-family:ui-monospace,Consolas,monospace;font-size:12px}
+    @media(prefers-color-scheme:dark){.ink{fill:#fff}.meta{fill:#a6a6ab}.acc{fill:#60a5fa}.box,.arrow{stroke:#fff}.out{stroke:#85858c}.win{fill:#0d1426;stroke:#60a5fa}.band{fill:#0d1426}.bar{fill:#60a5fa}.on{fill:#0e0e0f}.rule{stroke:#3a3a3d}.head{fill:#fff}}
+  </style>
+  <rect class="out" x="6" y="6" width="348" height="508"/>
+  <text class="h ink" x="18" y="30">Management group</text>
+  <text class="meta" x="18" y="50">Deny settings are not supported here</text>
+  <rect class="box" x="14" y="64" width="332" height="442"/>
+  <text class="h ink" x="26" y="88">Subscription</text>
+  <text class="meta" x="26" y="108">Stack here protects the resource group</text>
+  <rect class="box" x="22" y="122" width="316" height="376"/>
+  <text class="h ink" x="34" y="146">Resource group</text>
+  <text class="meta" x="34" y="166">Can be deleted if the stack lives</text>
+  <text class="meta" x="34" y="186">inside and does not manage it</text>
+  <rect class="win" x="32" y="204" width="296" height="150"/>
+  <text class="label acc" x="44" y="228">PROTECTED WHEN DENY IS ON</text>
+  <text class="h ink" x="44" y="252">Resource the stack manages</text>
+  <rect class="out" x="44" y="270" width="130" height="64"/>
+  <text class="ink" x="54" y="296">Unmanaged child</text>
+  <text class="meta" x="54" y="317">not by default</text>
+  <rect class="out" x="184" y="270" width="132" height="64"/>
+  <text class="ink" x="194" y="296">Data inside</text>
+  <text class="meta" x="194" y="317">never</text>
+  <rect class="out" x="32" y="368" width="296" height="114"/>
+  <text class="label meta" x="44" y="392">NOT PROTECTED</text>
+  <text class="h ink" x="44" y="416">Resource the stack</text>
+  <text class="h ink" x="44" y="436">does not manage</text>
+  <text class="meta" x="44" y="462">Same resource group, no cover</text>
+  <rect class="win" x="10" y="530" width="16" height="16"/>
+  <text class="ink" x="34" y="543">Covered</text>
+  <rect class="out" x="130" y="530" width="16" height="16"/>
+  <text class="ink" x="154" y="543">Not covered</text>
+</svg>
