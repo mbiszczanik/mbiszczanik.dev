@@ -7,7 +7,7 @@ ogEyebrow: "Deployment Stacks · Bicep"
 tags: ["azure", "bicep", "deployment-stacks", "governance", "architecture"]
 ---
 
-If you are building a new Azure platform on tooling that already uses Deployment Stacks, adopt them, and treat deletion and protection as two separate decisions. If you run an existing platform on ordinary Bicep deployments, you can wait, as long as you compensate: other controls must cover the same risks, and they must actually be running.
+If you are building a new Azure platform on tooling that already uses Deployment Stacks, adopt them, and treat deletion and protection as two separate decisions. If your platform runs on ordinary Bicep deployments, you can wait, as long as you compensate: other controls must cover the same risks, and they must actually be running.
 
 The mistake to avoid sits between those two: assuming that because you deploy through stacks, your platform is protected. By default in the Azure landing zone accelerator, Microsoft's ready-made templates and pipelines for a governed Azure foundation, it is not.
 
@@ -132,7 +132,7 @@ Be honest about what this set does not cover. Policy denies only the cases someb
 
 ## If you adopt, in what order should you switch things on?
 
-Protection first, deletion last. On the platform described above I used `detachAll` from step 1, an approval after the preview as in step 2 (with the ordinary what-if), and `denyDelete` from step 4. The rest is my recommendation from Microsoft's documentation, not something I ran there.
+Protection first, deletion last. On the platform described above I used `detachAll` from the start, an approval after an ordinary what-if, and `denyDelete` on one layer. The full sequence is my recommendation, based on Microsoft's documentation.
 
 <picture>
   <source media="(max-width: 600px)" srcset="/diagrams/deployment-stacks-adopt-or-compensate/adoption-steps-mobile.svg" />
